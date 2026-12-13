@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="1. Starter - 4 accounts" name="1. Starter - 4 accounts">
-        <mxGraphModel dx="2055" dy="1088" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="980" pageHeight="920" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1130" dy="598" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="980" pageHeight="920" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -84,61 +84,58 @@
                 <mxCell id="lg_t" parent="1" style="text;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;html=1;fontSize=16;fontStyle=1;" value="Who gets what login?" vertex="1">
                     <mxGeometry height="28" width="900" x="20" y="20" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_now" parent="1" style="swimlane;rounded=1;arcSize=6;startSize=30;collapsible=0;fontSize=14;fontStyle=1;fontColor=#1B1F24;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#B8C0CC;swimlaneLine=0;dashed=0;strokeWidth=1;html=1;" value="Now: free plan, just you" vertex="1">
-                    <mxGeometry height="265" width="440" x="20" y="55" as="geometry"/>
+                <mxCell id="lg_now" parent="1" style="swimlane;rounded=1;arcSize=6;startSize=30;collapsible=0;fontSize=14;fontStyle=1;fontColor=#1B1F24;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#B8C0CC;swimlaneLine=0;dashed=0;strokeWidth=1;html=1;" value="Root user: locked away" vertex="1">
+                    <mxGeometry height="335" width="460" x="500" y="55" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_root" parent="lg_now" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;fillColor=#7D8998;strokeColor=none;shape=mxgraph.aws4.user;" value="Root user (MFA on)" vertex="1">
-                    <mxGeometry height="44" width="44" x="40" y="45" as="geometry"/>
+                    <mxGeometry height="44" width="44" x="40" y="50" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_you" parent="lg_now" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;fillColor=#232F3E;strokeColor=none;shape=mxgraph.aws4.user;" value="You" vertex="1">
-                    <mxGeometry height="44" width="44" x="40" y="165" as="geometry"/>
+                <mxCell id="lg_acct" parent="lg_now" style="sketch=0;outlineConnect=0;fontColor=#232F3E;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fontSize=13;aspect=fixed;html=1;fillColor=#E7157B;strokeColor=none;shape=mxgraph.aws4.organizations_account;" value="management&lt;br&gt;account" vertex="1">
+                    <mxGeometry height="44" width="42" x="310" y="50" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_iam" parent="lg_now" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;strokeColor=#ffffff;labelPerimeter=1;shape=mxgraph.aws4.resourceIcon;fillColor=#DD344C;resIcon=mxgraph.aws4.identity_and_access_management;" value="IAM user&lt;br&gt;Admins group" vertex="1">
-                    <mxGeometry height="48" width="48" x="180" y="163" as="geometry"/>
+                <mxCell id="lg_rnote" parent="lg_now" style="text;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#1B1F24;html=1;fontSize=13;fontColor=#5A626E;" value="&lt;b&gt;MFA on.&lt;/b&gt; Never share it. Never use it day to day.&lt;br&gt;&lt;br&gt;&lt;b&gt;Root-only tasks:&lt;/b&gt; closing the account, changing the account email, lockout recovery.&lt;br&gt;&lt;br&gt;&lt;b&gt;Each account has its own root user.&lt;/b&gt; Turn on centralized root access to remove root from dev, staging and prod, so you only protect one.&lt;br&gt;&lt;br&gt;&lt;b&gt;Use a shared company email&lt;/b&gt; (e.g. aws-mgmt@example.com), not a person&#39;s own." vertex="1">
+                    <mxGeometry height="190" width="430" x="20" y="130" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_acct" parent="lg_now" style="sketch=0;outlineConnect=0;fontColor=#232F3E;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fontSize=13;aspect=fixed;html=1;fillColor=#E7157B;strokeColor=none;shape=mxgraph.aws4.organizations_account;" value="this account&lt;br&gt;only" vertex="1">
-                    <mxGeometry height="44" width="42" x="310" y="105" as="geometry"/>
-                </mxCell>
-                <mxCell id="lg_e1" edge="1" parent="1" source="lg_root" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;dashed=1;" target="lg_acct" value="rare tasks (billing)">
+                <mxCell id="lg_e1" edge="1" parent="1" source="lg_root" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;dashed=1;" target="lg_acct" value="rare tasks only">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_e2" edge="1" parent="1" source="lg_you" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_iam" value="MFA">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="lg_e3" edge="1" parent="1" source="lg_iam" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_acct" value="every day">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="lg_later" parent="1" style="swimlane;rounded=1;arcSize=6;startSize=30;collapsible=0;fontSize=14;fontStyle=1;fontColor=#1B1F24;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#B8C0CC;swimlaneLine=0;dashed=0;strokeWidth=1;html=1;" value="Later: with an organization" vertex="1">
-                    <mxGeometry height="265" width="460" x="500" y="55" as="geometry"/>
+                <mxCell id="lg_later" parent="1" style="swimlane;rounded=1;arcSize=6;startSize=30;collapsible=0;fontSize=14;fontStyle=1;fontColor=#1B1F24;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#B8C0CC;swimlaneLine=0;dashed=0;strokeWidth=1;html=1;" value="Everyone logs in with SSO" vertex="1">
+                    <mxGeometry height="335" width="460" x="20" y="55" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_ppl" parent="lg_later" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;fillColor=#232F3E;strokeColor=none;shape=mxgraph.aws4.users;" value="You and your team" vertex="1">
-                    <mxGeometry height="48" width="48" x="20" y="95" as="geometry"/>
+                    <mxGeometry height="48" width="48" x="20" y="125" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_sso" parent="lg_later" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;strokeColor=#ffffff;labelPerimeter=1;shape=mxgraph.aws4.resourceIcon;fillColor=#DD344C;resIcon=mxgraph.aws4.single_sign_on;" value="IAM Identity Center" vertex="1">
-                    <mxGeometry height="48" width="48" x="140" y="95" as="geometry"/>
+                    <mxGeometry height="48" width="48" x="140" y="125" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_ga" parent="lg_later" style="rounded=1;arcSize=12;whiteSpace=wrap;fontSize=13;fillColor=#F7F8FA;strokeColor=#B8C0CC;fontColor=#1B1F24;html=1;" value="Admins group" vertex="1">
-                    <mxGeometry height="32" width="125" x="240" y="50" as="geometry"/>
+                    <mxGeometry height="32" width="125" x="240" y="45" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_gd" parent="lg_later" style="rounded=1;arcSize=12;whiteSpace=wrap;fontSize=13;fillColor=#F7F8FA;strokeColor=#B8C0CC;fontColor=#1B1F24;html=1;" value="Developers group" vertex="1">
-                    <mxGeometry height="32" width="125" x="240" y="158" as="geometry"/>
+                    <mxGeometry height="32" width="125" x="240" y="133" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_aa" parent="lg_later" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;fillColor=#E7157B;strokeColor=none;shape=mxgraph.aws4.organizations_account;" value="all accounts,&lt;br&gt;incl. prod" vertex="1">
-                    <mxGeometry height="44" width="42" x="397" y="44" as="geometry"/>
+                    <mxGeometry height="44" width="42" x="397" y="39" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_ad" parent="lg_later" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;fillColor=#E7157B;strokeColor=none;shape=mxgraph.aws4.organizations_account;" value="dev, staging" vertex="1">
-                    <mxGeometry height="44" width="42" x="397" y="152" as="geometry"/>
+                    <mxGeometry height="44" width="42" x="397" y="127" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_note" parent="lg_later" style="text;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;html=1;fontSize=13;fontColor=#5A626E;" value="Someone leaves? Disable their one SSO user.&lt;br&gt;Once SSO works, delete the IAM user you made at the start." vertex="1">
-                    <mxGeometry height="40" width="430" x="20" y="218" as="geometry"/>
+                <mxCell id="lg_gf" parent="lg_later" style="rounded=1;arcSize=12;whiteSpace=wrap;fontSize=13;fillColor=#F7F8FA;strokeColor=#B8C0CC;fontColor=#1B1F24;html=1;" value="Finance group" vertex="1">
+                    <mxGeometry height="32" width="125" x="240" y="221" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_af" parent="lg_later" style="sketch=0;outlineConnect=0;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=13;aspect=fixed;html=1;fillColor=#E7157B;strokeColor=none;shape=mxgraph.aws4.organizations_account;" value="billing only" vertex="1">
+                    <mxGeometry height="44" width="42" x="397" y="215" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_note" parent="lg_later" style="text;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;html=1;fontSize=13;fontColor=#5A626E;" value="Someone leaves? Disable their SSO user. If they had the root password or MFA, change the password and replace the MFA device." vertex="1">
+                    <mxGeometry height="40" width="430" x="20" y="285" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_e4" edge="1" parent="1" source="lg_ppl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_sso" value="MFA">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_e5" edge="1" parent="1" source="lg_sso" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_ga" value="">
+                <mxCell id="lg_e5" edge="1" parent="1" source="lg_sso" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="lg_ga" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_e6" edge="1" parent="1" source="lg_sso" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_gd" value="">
+                <mxCell id="lg_e6" edge="1" parent="1" source="lg_sso" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="lg_gd" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="lg_e7" edge="1" parent="1" source="lg_ga" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_aa" value="">
@@ -147,8 +144,14 @@
                 <mxCell id="lg_e8" edge="1" parent="1" source="lg_gd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_ad" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="lg_rule" parent="1" style="text;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;html=1;fontSize=13;" value="&lt;b&gt;Never&lt;/b&gt; give other people IAM users, and avoid long-lived access keys." vertex="1">
-                    <mxGeometry height="24" width="940" x="20" y="330" as="geometry"/>
+                <mxCell id="lg_e9" edge="1" parent="1" source="lg_sso" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="lg_gf" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_e10" edge="1" parent="1" source="lg_gf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5A626E;fontColor=#1B1F24;fontSize=13;strokeWidth=1.5;labelBackgroundColor=default;html=1;" target="lg_af" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_rule" parent="1" style="text;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;html=1;fontSize=13;" value="&lt;b&gt;Never&lt;/b&gt; create IAM users for people, and avoid long-lived access keys." vertex="1">
+                    <mxGeometry height="24" width="940" x="20" y="400" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
